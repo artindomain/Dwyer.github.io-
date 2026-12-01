@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Liquid Glass Space Home</title>
+  <title>Liquid Glass Space</title>
   <style>
     :root {
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(160, 210, 255, 0.14) 100%);
-      --glass-border: rgba(255, 255, 255, 0.35);
-      --glass-shadow: 0 18px 40px rgba(3, 8, 28, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(120, 190, 255, 0.25);
+      --glass-surface: linear-gradient(
+        155deg,
+        rgba(145, 185, 255, 0.16) 0%,
+        rgba(30, 48, 95, 0.24) 55%,
+        rgba(120, 105, 255, 0.14) 100%
+      );
+      --glass-border: rgba(185, 215, 255, 0.28);
+      --glass-shadow:
+        0 20px 45px rgba(0, 3, 15, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        inset 0 -1px 1px rgba(96, 165, 250, 0.18);
     }
 
     * {
@@ -21,180 +29,164 @@
 
     body {
       min-height: 100dvh;
-      background: #040714;
-      color: #ffffff;
+      background: #02040c;
+      color: #f8fafc;
       display: flex;
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 18px 16px 26px;
+      padding: 24px 16px 28px;
     }
 
-    /* پس‌زمینه آبی فضایی و سحابی */
-    .space-bg {
+    /* پس‌زمینه فضای عمیق، سحابی آبی-بنفش و افکت سیاره‌ای */
+    .space-canvas {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(56, 130, 255, 0.45) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.42) 0%, transparent 42%),
-        radial-gradient(circle at 50% 55%, rgba(14, 165, 233, 0.35) 0%, transparent 52%),
-        radial-gradient(circle at 25% 80%, rgba(99, 102, 241, 0.4) 0%, transparent 48%),
-        linear-gradient(160deg, #030613 0%, #091536 48%, #050a1f 100%);
       overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.36) 0%, transparent 36%),
+        radial-gradient(circle at 18% 45%, rgba(37, 99, 235, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 72% 68%, rgba(124, 58, 237, 0.26) 0%, transparent 44%),
+        radial-gradient(circle at 30% 88%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+        linear-gradient(180deg, #02040b 0%, #060b1d 42%, #040714 78%, #070d24 100%);
     }
 
-    .nebula-glow {
+    .planet-arc {
       position: absolute;
-      width: 140%;
-      height: 140%;
-      top: -20%;
-      left: -20%;
-      background: conic-gradient(
-        from 140deg at 50% 50%,
-        rgba(37, 99, 235, 0.15),
-        rgba(168, 85, 247, 0.22),
-        rgba(6, 182, 212, 0.2),
-        rgba(37, 99, 235, 0.15)
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      top: 90px;
+      right: -190px;
+      background: radial-gradient(
+        circle at 22% 28%,
+        rgba(147, 197, 253, 0.28) 0%,
+        rgba(59, 130, 246, 0.12) 32%,
+        rgba(8, 13, 30, 0.92) 72%,
+        #02040a 100%
       );
-      filter: blur(65px);
-      animation: drift 22s ease-in-out infinite alternate;
-    }
-
-    @keyframes drift {
-      0% { transform: translate(-2%, -2%) rotate(0deg) scale(1); }
-      100% { transform: translate(2%, 2%) rotate(12deg) scale(1.06); }
-    }
-
-    .stars {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 15% 18%, rgba(255,255,255,0.9), transparent),
-        radial-gradient(1px 1px at 32% 42%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(2px 2px at 72% 14%, rgba(180,220,255,0.9), transparent),
-        radial-gradient(1.2px 1.2px at 85% 38%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1.5px 1.5px at 44% 76%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1px 1px at 64% 64%, rgba(200,230,255,0.75), transparent),
-        radial-gradient(1.8px 1.8px at 12% 68%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1.2px 1.2px at 90% 82%, rgba(255,255,255,0.75), transparent);
-      background-size: 260px 260px;
+      box-shadow:
+        inset 12px 10px 28px rgba(186, 230, 253, 0.24),
+        0 0 60px rgba(59, 130, 246, 0.18);
       opacity: 0.85;
     }
 
-    .app-shell {
+    .planet-small {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      top: 235px;
+      left: 28px;
+      background: radial-gradient(
+        circle at 28% 25%,
+        rgba(125, 211, 252, 0.2),
+        rgba(10, 16, 36, 0.95) 75%
+      );
+      box-shadow: inset 3px 3px 10px rgba(186, 230, 253, 0.16);
+      opacity: 0.75;
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 12% 16%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 28% 28%, rgba(186,230,253,0.7), transparent),
+        radial-gradient(1.4px 1.4px at 66% 12%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 82% 36%, rgba(224,231,255,0.75), transparent),
+        radial-gradient(1.2px 1.2px at 42% 58%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 19% 74%, rgba(186,230,253,0.75), transparent),
+        radial-gradient(1.3px 1.3px at 76% 84%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 54% 91%, rgba(196,181,253,0.7), transparent);
+      background-size: 280px 280px;
+      opacity: 0.72;
+    }
+
+    .app-wrap {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
+      margin-top: 22px;
     }
 
-    /* استایل پایه Liquid Glass */
-    .liquid-glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+    /* متریال شیشه‌ای مایع */
+    .glass {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      position: relative;
       overflow: hidden;
     }
 
-    .liquid-glass::before {
+    .glass::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(255,255,255,0.05) 45%, rgba(125,211,252,0.45));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.03) 38%,
+        transparent 65%
+      );
       pointer-events: none;
     }
 
-    /* کپسول خوشامدگویی */
-    .greeting-pill {
-      padding: 7px 20px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
-      letter-spacing: 0.3px;
-      margin-top: 4px;
-    }
-
-    /* ساعت بزرگ شیشه‌ای */
-    .clock-wrapper {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 2px;
-      user-select: none;
-    }
-
-    .clock-main {
-      font-size: clamp(4.1rem, 17vw, 5.1rem);
+    /* لوگوی شیشه‌ای Google */
+    .google-wordmark {
+      font-size: clamp(3.3rem, 15vw, 4.1rem);
       font-weight: 700;
-      line-height: 1;
-      letter-spacing: -2px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(190,225,255,0.68) 55%, rgba(165,180,252,0.85) 100%);
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin: 12px 0 6px;
+      user-select: none;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(191, 219, 254, 0.76) 52%,
+        rgba(147, 197, 253, 0.42) 100%
+      );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.35));
+      filter:
+        drop-shadow(0 6px 20px rgba(59, 130, 246, 0.35))
+        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
     }
 
-    .clock-sec {
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: rgba(220, 238, 255, 0.85);
-    }
-
-    .date-text {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: -6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-    }
-
-    /* باکس جستجوی دوطبقه شیشه‌ای */
-    .search-dock {
+    /* نوار جستجو و Quick Note */
+    .search-stack {
       width: 100%;
-      border-radius: 26px;
-      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .search-row {
+    .search-bar {
+      width: 100%;
+      border-radius: 999px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      padding: 8px 14px;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.35);
+      gap: 12px;
     }
 
-    .g-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #2563eb;
-      font-weight: 800;
-      font-size: 0.95rem;
+    .icon-btn-clean {
+      background: transparent;
+      border: none;
+      color: rgba(226, 238, 255, 0.88);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
+      cursor: pointer;
+      padding: 2px;
     }
 
     .search-input {
@@ -203,34 +195,21 @@
       border: none;
       outline: none;
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
+      min-width: 0;
     }
 
     .search-input::placeholder {
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(203, 218, 242, 0.68);
     }
 
-    .search-submit {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .quick-note-row {
+    .quick-note-box {
+      width: 100%;
+      border-radius: 20px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-      color: rgba(235, 245, 255, 0.85);
+      gap: 10px;
     }
 
     .quick-note-input {
@@ -238,16 +217,17 @@
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: rgba(241, 245, 249, 0.92);
       font-size: 0.84rem;
+      min-width: 0;
     }
 
     .quick-note-input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(186, 206, 236, 0.62);
     }
 
-    /* شبکه ویجت‌های میانی */
-    .widgets-grid {
+    /* شبکه میانی: تقویم + آب‌وهوا */
+    .mid-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1.05fr 1fr;
@@ -255,7 +235,7 @@
       align-items: stretch;
     }
 
-    .widget-card {
+    .cal-card {
       border-radius: 24px;
       padding: 14px;
       display: flex;
@@ -263,310 +243,280 @@
       justify-content: space-between;
     }
 
-    .widget-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.95);
-      margin-bottom: 8px;
+    .cal-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .news-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .news-item {
-      text-decoration: none;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.73rem;
-      line-height: 1.35;
-      padding-bottom: 7px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      display: block;
-    }
-
-    .news-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .news-meta {
-      display: block;
-      font-size: 0.63rem;
-      color: rgba(190, 220, 255, 0.72);
-      margin-top: 2px;
-    }
-
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* تقویم کوچک */
-    .cal-header {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: rgba(220, 238, 255, 0.95);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+      color: rgba(226, 238, 255, 0.92);
+      margin-bottom: 10px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
+      gap: 4px;
       text-align: center;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
     }
 
-    .cal-day-name {
-      color: rgba(190, 220, 255, 0.7);
+    .cal-dow {
+      color: rgba(165, 190, 226, 0.65);
       font-weight: 600;
+      padding-bottom: 2px;
     }
 
     .cal-num {
-      padding: 3px 0;
-      border-radius: 50%;
-      color: rgba(255, 255, 255, 0.88);
+      padding: 4px 0;
+      border-radius: 999px;
+      color: rgba(241, 245, 249, 0.86);
     }
 
     .cal-today {
-      background: #38bdf8;
-      color: #041024;
+      background: rgba(96, 165, 250, 0.9);
+      color: #03091a;
       font-weight: 800;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.65);
     }
 
-    /* دو کارت آب‌وهوا */
-    .weather-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .weather-stack {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .weather-card {
+    .weather-tile {
       border-radius: 22px;
-      padding: 12px 8px;
-      text-align: center;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: #f8fafc;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
-    .weather-icon {
-      font-size: 1.45rem;
-      filter: drop-shadow(0 3px 8px rgba(255,255,255,0.35));
+    .weather-tile:active {
+      transform: scale(0.98);
+    }
+
+    .weather-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .weather-city {
-      font-size: 0.72rem;
-      color: rgba(230, 242, 255, 0.85);
+      font-size: 0.78rem;
+      color: rgba(203, 218, 242, 0.78);
+      font-weight: 500;
     }
 
     .weather-temp {
-      font-size: 1.05rem;
+      font-size: 1.25rem;
       font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
-    /* داک شیشه‌ای پایین */
-    .bottom-dock {
+    /* داک شیشه‌ای پایین با آیکون‌های یکدست */
+    .dock-bar {
       width: 100%;
       border-radius: 28px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       margin-top: 2px;
     }
 
-    .dock-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
+    .dock-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
       display: grid;
       place-items: center;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
-      transition: transform 0.16s ease;
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
-    .dock-icon:active {
-      transform: scale(0.9);
-    }
-
-    .dock-divider {
-      width: 1px;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.28);
+    .dock-item:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.16);
     }
   </style>
 </head>
 <body>
-  <div class="space-bg">
-    <div class="nebula-glow"></div>
-    <div class="stars"></div>
+  <div class="space-canvas">
+    <div class="stars-layer"></div>
+    <div class="planet-arc"></div>
+    <div class="planet-small"></div>
   </div>
 
-  <main class="app-shell">
-    <!-- خوشامدگویی -->
-    <div class="liquid-glass greeting-pill" id="greeting">Good Evening</div>
+  <main class="app-wrap">
+    <!-- لوگوی شیشه‌ای Google -->
+    <div class="google-wordmark" aria-label="Google">Google</div>
 
-    <!-- ساعت زنده -->
-    <div class="clock-wrapper">
-      <div class="clock-main" id="clockMain">03:32</div>
-      <div class="clock-sec" id="clockSec">59</div>
-    </div>
-    <div class="date-text" id="dateText">Tuesday, December 1</div>
-
-    <!-- کادر جستجوی گوگل + یادداشت سریع -->
-    <section class="liquid-glass search-dock">
-      <form class="search-row" action="https://www.google.com/search" method="GET">
-        <div class="g-badge">G</div>
+    <!-- جستجو + Quick Note -->
+    <section class="search-stack">
+      <form class="glass search-bar" action="https://www.google.com/search" method="GET">
+        <button type="submit" class="icon-btn-clean" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+          </svg>
+        </button>
         <input
           type="search"
           name="q"
           class="search-input"
-          placeholder="Search or ask anything..."
+          placeholder="Search or type URL"
           autocomplete="off"
           required
         />
-        <button type="submit" class="search-submit" aria-label="Search">🔍</button>
+        <a href="https://lens.google.com" class="icon-btn-clean" aria-label="Visual Search" title="Google Lens">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2"></path>
+            <path d="M16 4h2a2 2 0 0 1 2 2v2"></path>
+            <path d="M20 16v2a2 2 0 0 1-2 2h-2"></path>
+            <path d="M8 20H6a2 2 0 0 1-2-2v-2"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </a>
       </form>
-      <div class="quick-note-row">
-        <span>📝</span>
+
+      <div class="glass quick-note-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(186,215,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
         <input
           type="text"
           id="quickNote"
           class="quick-note-input"
-          placeholder="یادداشت سریع (ذخیره خودکار در گوشی)..."
+          placeholder="Quick note (auto-saved locally)..."
         />
       </div>
     </section>
 
-    <!-- بخش ویجت‌ها -->
-    <section class="widgets-grid">
-      <!-- کارت سمت چپ: لینک‌های سریع / اخبار -->
-      <div class="liquid-glass widget-card">
-        <div>
-          <div class="widget-title">
-            <span>Quick Links</span>
-            <span>✦</span>
-          </div>
-          <div class="news-list">
-            <a class="news-item" href="https://news.google.com" target="_blank">
-              Google News — آخرین تیترهای روز دنیا
-              <span class="news-meta">Live Feed • Tap to open</span>
-            </a>
-            <a class="news-item" href="https://translate.google.com" target="_blank">
-              Google Translate — مترجم سریع متن و صفحه
-              <span class="news-meta">Utility • Instant</span>
-            </a>
-            <a class="news-item" href="https://keep.google.com" target="_blank">
-              Google Keep — یادداشت‌ها و چک‌لیست‌ها
-              <span class="news-meta">Workspace • Sync</span>
-            </a>
-            <a class="news-item" href="https://scholar.google.com" target="_blank">
-              Google Scholar — جستجوی مقالات علمی
-              <span class="news-meta">Research • Direct</span>
-            </a>
-          </div>
+    <!-- تقویم و آب‌وهوا -->
+    <section class="mid-grid">
+      <div class="glass cal-card">
+        <div class="cal-top">
+          <span id="calTitle">Calendar</span>
+          <span style="width:6px;height:6px;border-radius:50%;background:#60a5fa;display:inline-block;"></span>
         </div>
+        <div class="cal-grid" id="calGrid"></div>
       </div>
 
-      <!-- ستون سمت راست: تقویم + آب‌وهوا -->
-      <div class="right-col">
-        <div class="liquid-glass widget-card">
-          <div class="cal-header">
-            <span id="calMonth">Calendar</span>
-            <span>●</span>
+      <div class="weather-stack">
+        <a href="https://www.google.com/search?q=weather+ahvaz" class="glass weather-tile">
+          <div class="weather-info">
+            <span class="weather-city">Ahvaz</span>
+            <span class="weather-temp">24°</span>
           </div>
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
+          <!-- آیکون مدرن خورشید و ابر شیشه‌ای -->
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <circle cx="22" cy="13" r="6" fill="url(#sunGrad)"/>
+            <path d="M10 26h13a5.5 5.5 0 0 0 .5-10.97A7.5 7.5 0 0 0 9.1 17.6 4.5 4.5 0 0 0 10 26Z" fill="url(#cloudGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+            <defs>
+              <linearGradient id="sunGrad" x1="16" y1="7" x2="28" y2="19" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fde047"/>
+                <stop offset="1" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="cloudGrad" x1="8" y1="12" x2="26" y2="27" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffffff" stop-opacity="0.92"/>
+                <stop offset="1" stop-color="#93c5fd" stop-opacity="0.55"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </a>
 
-        <div class="weather-row">
-          <a href="https://www.google.com/search?q=weather+ahvaz" class="liquid-glass weather-card" style="text-decoration:none;color:#fff;">
-            <div class="weather-icon">🌤️</div>
-            <div class="weather-city">Ahvaz</div>
-            <div class="weather-temp">24°</div>
-          </a>
-          <a href="https://www.google.com/search?q=weather+tehran" class="liquid-glass weather-card" style="text-decoration:none;color:#fff;">
-            <div class="weather-icon">☁️</div>
-            <div class="weather-city">Tehran</div>
-            <div class="weather-temp">14°</div>
-          </a>
-        </div>
+        <a href="https://www.google.com/search?q=weather+tehran" class="glass weather-tile">
+          <div class="weather-info">
+            <span class="weather-city">Tehran</span>
+            <span class="weather-temp">14°</span>
+          </div>
+          <!-- آیکون مدرن ابر شیشه‌ای -->
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path d="M9.5 25.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 17a4.5 4.5 0 0 0 .3 8.5Z" fill="url(#cloudOnlyGrad)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+            <defs>
+              <linearGradient id="cloudOnlyGrad" x1="8" y1="11" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f8fafc" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#60a5fa" stop-opacity="0.5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </a>
       </div>
     </section>
 
     <!-- داک شیشه‌ای پایین -->
-    <nav class="liquid-glass bottom-dock">
-      <a class="dock-icon" href="https://www.google.com" style="color:#2563eb;" title="Google">G</a>
-      <a class="dock-icon" href="https://www.youtube.com" style="color:#dc2626;" title="YouTube">▶</a>
-      <a class="dock-icon" href="https://mail.google.com" style="color:#ea4335;" title="Gmail">M</a>
-      <a class="dock-icon" href="https://drive.google.com" style="color:#16a34a;" title="Drive">▲</a>
-      <div class="dock-divider"></div>
-      <a class="dock-icon" href="https://keep.google.com" style="background:#fef08a;color:#854d0e;" title="Notes">≡</a>
-      <a class="dock-icon" href="https://gemini.google.com" style="color:#4f46e5;" title="Gemini">✦</a>
-      <a class="dock-icon" href="https://myaccount.google.com" style="background:#334155;color:#f8fafc;" title="Settings">⚙</a>
+    <nav class="glass dock-bar" aria-label="Quick Apps">
+      <a href="https://www.google.com" class="dock-item" title="Google" aria-label="Google">
+        <svg width="21" height="21" viewBox="0 0 24 24">
+          <path fill="#60a5fa" d="M21.8 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.5c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3.1-4.2 3.1-7.1z"/>
+          <path fill="#34d399" d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.4c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.5C4.6 19.7 8.1 22 12 22z"/>
+          <path fill="#fbbf24" d="M6.2 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.7H2.9C2.3 9 2 10.4 2 12s.3 3 .9 4.3l3.3-2.5z"/>
+          <path fill="#f87171" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8.1 2 4.6 4.3 2.9 7.7l3.3 2.5c.8-2.5 3.1-4.3 5.8-4.3z"/>
+        </svg>
+      </a>
+
+      <a href="https://www.youtube.com" class="dock-item" title="YouTube" aria-label="YouTube">
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <rect x="2.5" y="5" width="19" height="14" rx="4.5" fill="#ef4444"/>
+          <polygon points="10.5,9 15.5,12 10.5,15" fill="#ffffff"/>
+        </svg>
+      </a>
+
+      <a href="https://mail.google.com" class="dock-item" title="Gmail" aria-label="Gmail">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3" stroke="#93c5fd"/>
+          <path d="m4 7 8 6 8-6" stroke="#f87171"/>
+        </svg>
+      </a>
+
+      <a href="https://drive.google.com" class="dock-item" title="Drive" aria-label="Drive">
+        <svg width="21" height="21" viewBox="0 0 24 24">
+          <polygon points="12,3.5 21,18.5 15.5,18.5 6.5,3.5" fill="#fbbf24"/>
+          <polygon points="6.5,3.5 12,12.5 6.5,20.5 2,13.5" fill="#34d399"/>
+          <polygon points="8.5,16.5 21,16.5 18.5,20.5 6,20.5" fill="#60a5fa"/>
+        </svg>
+      </a>
+
+      <a href="https://www.google.com/preferences" class="dock-item" title="Add / Preferences" aria-label="Preferences">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </a>
     </nav>
   </main>
 
   <script>
-    // به‌روزرسانی ساعت، تاریخ و پیام خوشامدگویی
-    function updateDateTime() {
-      const now = new Date();
-      const hours = now.getHours();
-      const greetingEl = document.getElementById("greeting");
-
-      if (hours < 12) greetingEl.textContent = "Good Morning";
-      else if (hours < 18) greetingEl.textContent = "Good Afternoon";
-      else greetingEl.textContent = "Good Evening";
-
-      const hh = String(hours).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const ss = String(now.getSeconds()).padStart(2, "0");
-
-      document.getElementById("clockMain").textContent = `${hh}:${mm}`;
-      document.getElementById("clockSec").textContent = ss;
-
-      document.getElementById("dateText").textContent = now.toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric"
-      });
-    }
-    updateDateTime();
-    setInterval(updateDateTime, 1000);
-
-    // ساخت تقویم ماه جاری
-    function buildCalendar() {
+    function renderCalendar() {
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth();
       const today = now.getDate();
 
-      document.getElementById("calMonth").textContent = now.toLocaleDateString("en-US", {
+      document.getElementById("calTitle").textContent = now.toLocaleDateString("en-US", {
         month: "long",
         year: "numeric"
       });
 
       const grid = document.getElementById("calGrid");
-      const days = ["S", "M", "T", "W", "T", "F", "S"];
-      days.forEach(d => {
+      grid.innerHTML = "";
+
+      ["S", "M", "T", "W", "T", "F", "S"].forEach(label => {
         const el = document.createElement("div");
-        el.className = "cal-day-name";
-        el.textContent = d;
+        el.className = "cal-dow";
+        el.textContent = label;
         grid.appendChild(el);
       });
 
@@ -577,20 +527,19 @@
         grid.appendChild(document.createElement("div"));
       }
 
-      for (let d = 1; d <= totalDays; d++) {
+      for (let day = 1; day <= totalDays; day++) {
         const el = document.createElement("div");
-        el.className = "cal-num" + (d === today ? " cal-today" : "");
-        el.textContent = d;
+        el.className = "cal-num" + (day === today ? " cal-today" : "");
+        el.textContent = day;
         grid.appendChild(el);
       }
     }
-    buildCalendar();
+    renderCalendar();
 
-    // ذخیره خودکار یادداشت سریع در حافظه مرورگر
-    const noteInput = document.getElementById("quickNote");
-    noteInput.value = localStorage.getItem("space_glass_note") || "";
-    noteInput.addEventListener("input", () => {
-      localStorage.setItem("space_glass_note", noteInput.value);
+    const noteEl = document.getElementById("quickNote");
+    noteEl.value = localStorage.getItem("glass_space_note_en") || "";
+    noteEl.addEventListener("input", () => {
+      localStorage.setItem("glass_space_note_en", noteEl.value);
     });
   </script>
 </body>
