@@ -5,20 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Liquid Glass Space</title>
   <style>
-    :root {
-      --glass-surface: linear-gradient(
-        155deg,
-        rgba(145, 185, 255, 0.16) 0%,
-        rgba(30, 48, 95, 0.24) 55%,
-        rgba(120, 105, 255, 0.14) 100%
-      );
-      --glass-border: rgba(185, 215, 255, 0.28);
-      --glass-shadow:
-        0 20px 45px rgba(0, 3, 15, 0.72),
-        inset 0 1px 1px rgba(255, 255, 255, 0.36),
-        inset 0 -1px 1px rgba(96, 165, 250, 0.18);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,78 +15,86 @@
 
     body {
       min-height: 100dvh;
-      background: #02040c;
-      color: #f8fafc;
+      background: #030616;
+      color: #ffffff;
       display: flex;
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 24px 16px 28px;
+      padding: 26px 16px 30px;
     }
 
-    .space-canvas {
+    /* پس‌زمینه فضایی پرنور و زنده تا افکت شیشه و شکست نور کاملاً دیده شود */
+    .space-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       background:
-        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.36) 0%, transparent 36%),
-        radial-gradient(circle at 18% 45%, rgba(37, 99, 235, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 72% 68%, rgba(124, 58, 237, 0.26) 0%, transparent 44%),
-        radial-gradient(circle at 30% 88%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
-        linear-gradient(180deg, #02040b 0%, #060b1d 42%, #040714 78%, #070d24 100%);
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.62) 0%, transparent 44%),
+        radial-gradient(circle at 52% 52%, rgba(37, 99, 235, 0.58) 0%, transparent 52%),
+        radial-gradient(circle at 22% 82%, rgba(124, 58, 237, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 84% 78%, rgba(14, 165, 233, 0.5) 0%, transparent 44%),
+        linear-gradient(165deg, #04091e 0%, #0b1946 48%, #060d29 100%);
     }
 
-    .planet-arc {
+    .nebula-stream {
       position: absolute;
-      width: 460px;
-      height: 460px;
+      width: 150%;
+      height: 150%;
+      top: -25%;
+      left: -25%;
+      background:
+        conic-gradient(
+          from 120deg at 50% 50%,
+          rgba(56, 189, 248, 0.28),
+          rgba(168, 85, 247, 0.34),
+          rgba(59, 130, 246, 0.3),
+          rgba(34, 211, 238, 0.26),
+          rgba(56, 189, 248, 0.28)
+        );
+      filter: blur(55px);
+      animation: nebulaFlow 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaFlow {
+      0% { transform: translate(-3%, -2%) rotate(0deg) scale(1); }
+      100% { transform: translate(3%, 2%) rotate(14deg) scale(1.08); }
+    }
+
+    .planet-orb {
+      position: absolute;
+      width: 340px;
+      height: 340px;
       border-radius: 50%;
-      top: 90px;
-      right: -190px;
+      top: 70px;
+      right: -135px;
       background: radial-gradient(
-        circle at 22% 28%,
-        rgba(147, 197, 253, 0.28) 0%,
-        rgba(59, 130, 246, 0.12) 32%,
-        rgba(8, 13, 30, 0.92) 72%,
-        #02040a 100%
+        circle at 26% 26%,
+        rgba(186, 230, 253, 0.65) 0%,
+        rgba(59, 130, 246, 0.35) 28%,
+        rgba(30, 27, 75, 0.78) 68%,
+        rgba(6, 11, 32, 0.95) 100%
       );
       box-shadow:
-        inset 12px 10px 28px rgba(186, 230, 253, 0.24),
-        0 0 60px rgba(59, 130, 246, 0.18);
-      opacity: 0.85;
+        inset 14px 12px 26px rgba(255, 255, 255, 0.45),
+        0 0 70px rgba(96, 165, 250, 0.42);
     }
 
-    .planet-small {
-      position: absolute;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      top: 235px;
-      left: 28px;
-      background: radial-gradient(
-        circle at 28% 25%,
-        rgba(125, 211, 252, 0.2),
-        rgba(10, 16, 36, 0.95) 75%
-      );
-      box-shadow: inset 3px 3px 10px rgba(186, 230, 253, 0.16);
-      opacity: 0.75;
-    }
-
-    .stars-layer {
+    .stars {
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(1.2px 1.2px at 12% 16%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1px 1px at 28% 28%, rgba(186,230,253,0.7), transparent),
-        radial-gradient(1.4px 1.4px at 66% 12%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1px 1px at 82% 36%, rgba(224,231,255,0.75), transparent),
-        radial-gradient(1.2px 1.2px at 42% 58%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1px 1px at 19% 74%, rgba(186,230,253,0.75), transparent),
-        radial-gradient(1.3px 1.3px at 76% 84%, rgba(255,255,255,0.8), transparent),
-        radial-gradient(1px 1px at 54% 91%, rgba(196,181,253,0.7), transparent);
-      background-size: 280px 280px;
-      opacity: 0.72;
+        radial-gradient(1.6px 1.6px at 14% 15%, #ffffff, transparent),
+        radial-gradient(1.2px 1.2px at 29% 34%, rgba(186,230,253,0.95), transparent),
+        radial-gradient(2px 2px at 68% 12%, #ffffff, transparent),
+        radial-gradient(1.4px 1.4px at 84% 39%, rgba(224,231,255,0.95), transparent),
+        radial-gradient(1.6px 1.6px at 42% 62%, #ffffff, transparent),
+        radial-gradient(1.3px 1.3px at 18% 76%, rgba(186,230,253,0.9), transparent),
+        radial-gradient(1.8px 1.8px at 78% 84%, #ffffff, transparent),
+        radial-gradient(1.2px 1.2px at 54% 90%, rgba(196,181,253,0.9), transparent);
+      background-size: 240px 240px;
     }
 
     .app-wrap {
@@ -111,181 +105,180 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      margin-top: 22px;
+      justify-content: space-between;
+      gap: 22px;
+      margin-top: 26px;
     }
 
-    .glass {
+    /* افکت قوی Liquid Glass با شکست نور و لبه‌های براق */
+    .liquid-glass {
       position: relative;
-      background: var(--glass-surface);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.08) 42%,
+        rgba(147, 197, 253, 0.16) 78%,
+        rgba(255, 255, 255, 0.24) 100%
+      );
+      backdrop-filter: blur(32px) saturate(210%) contrast(108%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(108%);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 20px 42px rgba(2, 6, 24, 0.55),
+        0 0 24px rgba(96, 165, 250, 0.22),
+        inset 0 2px 2px rgba(255, 255, 255, 0.72),
+        inset 0 -2px 3px rgba(125, 211, 252, 0.42),
+        inset 2px 0 3px rgba(255, 255, 255, 0.35),
+        inset -2px 0 3px rgba(192, 132, 252, 0.35);
       overflow: hidden;
     }
 
-    .glass::after {
+    /* انعکاس قوسی بالای شیشه */
+    .liquid-glass::before {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 44%;
+      border-radius: 999px;
       background: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.03) 38%,
-        transparent 65%
+        180deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.02) 100%
       );
       pointer-events: none;
     }
 
-    .google-wordmark {
-      font-size: clamp(3.3rem, 15vw, 4.1rem);
+    /* لوگوی شیشه‌ای Google */
+    .google-logo {
+      font-size: clamp(3.5rem, 16vw, 4.3rem);
       font-weight: 700;
       letter-spacing: -1.5px;
       line-height: 1.05;
-      margin: 12px 0 6px;
+      margin: 14px 0 4px;
       user-select: none;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(191, 219, 254, 0.76) 52%,
-        rgba(147, 197, 253, 0.42) 100%
+        #ffffff 0%,
+        rgba(219, 234, 254, 0.85) 55%,
+        rgba(147, 197, 253, 0.62) 100%
       );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0 6px 20px rgba(59, 130, 246, 0.35))
-        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+        drop-shadow(0 8px 24px rgba(56, 189, 248, 0.48))
+        drop-shadow(0 1px 1px rgba(255, 255, 255, 0.5));
     }
 
-    .search-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* نوار جستجوی شیشه‌ای (بدون باکس نوت زیرش) */
     .search-bar {
       width: 100%;
       border-radius: 999px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .icon-btn-clean {
+    .icon-btn {
+      position: relative;
+      z-index: 1;
       background: transparent;
       border: none;
-      color: rgba(226, 238, 255, 0.88);
+      color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      padding: 2px;
     }
 
     .search-input {
+      position: relative;
+      z-index: 1;
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
       color: #ffffff;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      font-weight: 500;
       min-width: 0;
     }
 
     .search-input::placeholder {
-      color: rgba(203, 218, 242, 0.68);
+      color: rgba(241, 245, 249, 0.82);
     }
 
-    .quick-note-box {
-      width: 100%;
-      border-radius: 20px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .quick-note-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: rgba(241, 245, 249, 0.92);
-      font-size: 0.84rem;
-      min-width: 0;
-    }
-
-    .quick-note-input::placeholder {
-      color: rgba(186, 206, 236, 0.62);
-    }
-
+    /* شبکه تقویم و آب‌وهوا */
     .mid-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      gap: 12px;
+      gap: 14px;
       align-items: stretch;
     }
 
     .cal-card {
-      border-radius: 24px;
-      padding: 14px;
+      border-radius: 26px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .cal-top {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: rgba(226, 238, 255, 0.92);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
       margin-bottom: 10px;
     }
 
     .cal-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       text-align: center;
-      font-size: 0.68rem;
+      font-size: 0.69rem;
     }
 
     .cal-dow {
-      color: rgba(165, 190, 226, 0.65);
-      font-weight: 600;
+      color: rgba(224, 242, 254, 0.78);
+      font-weight: 700;
       padding-bottom: 2px;
     }
 
     .cal-num {
       padding: 4px 0;
       border-radius: 999px;
-      color: rgba(241, 245, 249, 0.86);
+      color: #ffffff;
+      font-weight: 500;
     }
 
     .cal-today {
-      background: rgba(96, 165, 250, 0.9);
-      color: #03091a;
+      background: #ffffff;
+      color: #0f172a;
       font-weight: 800;
-      box-shadow: 0 0 12px rgba(96, 165, 250, 0.65);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
     }
 
     .weather-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .weather-tile {
-      border-radius: 22px;
-      padding: 12px 14px;
+      border-radius: 24px;
+      padding: 14px 16px;
       text-decoration: none;
-      color: #f8fafc;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -293,136 +286,142 @@
     }
 
     .weather-info {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
     .weather-city {
-      font-size: 0.78rem;
-      color: rgba(203, 218, 242, 0.78);
-      font-weight: 500;
+      font-size: 0.8rem;
+      color: rgba(241, 245, 249, 0.88);
+      font-weight: 600;
     }
 
     .weather-temp {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.5px;
     }
 
-    /* بار پایین کاملاً ساده و بدون افکت اضافه روی آیکون‌ها */
+    .weather-icon-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    /* نوار داک پایین با افکت قوی Liquid Glass و آیکون‌های استاندارد سفید-مربع‌گرد */
     .dock-bar {
       width: 100%;
       border-radius: 28px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    .dock-item {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .app-icon {
+      position: relative;
+      z-index: 1;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
       text-decoration: none;
-      padding: 4px;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.28);
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div class="space-canvas">
-    <div class="stars-layer"></div>
-    <div class="planet-arc"></div>
-    <div class="planet-small"></div>
+  <div class="space-bg">
+    <div class="nebula-stream"></div>
+    <div class="planet-orb"></div>
+    <div class="stars"></div>
   </div>
 
   <main class="app-wrap">
-    <div class="google-wordmark" aria-label="Google">Google</div>
+    <!-- لوگوی Google -->
+    <div class="google-logo" aria-label="Google">Google</div>
 
-    <section class="search-stack">
-      <form class="glass search-bar" action="https://www.google.com/search" method="GET">
-        <button type="submit" class="icon-btn-clean" aria-label="Search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7.5"></circle>
-            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
-          </svg>
-        </button>
-        <input
-          type="search"
-          name="q"
-          class="search-input"
-          placeholder="Search or type URL"
-          autocomplete="off"
-          required
-        />
-        <a href="https://lens.google.com" class="icon-btn-clean" aria-label="Visual Search" title="Google Lens">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 8V6a2 2 0 0 1 2-2h2"></path>
-            <path d="M16 4h2a2 2 0 0 1 2 2v2"></path>
-            <path d="M20 16v2a2 2 0 0 1-2 2h-2"></path>
-            <path d="M8 20H6a2 2 0 0 1-2-2v-2"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </a>
-      </form>
-
-      <div class="glass quick-note-box">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(186,215,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+    <!-- نوار جستجو -->
+    <form class="liquid-glass search-bar" action="https://www.google.com/search" method="GET">
+      <button type="submit" class="icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
         </svg>
-        <input
-          type="text"
-          id="quickNote"
-          class="quick-note-input"
-          placeholder="Quick note (auto-saved locally)..."
-        />
-      </div>
-    </section>
+      </button>
+      <input
+        type="search"
+        name="q"
+        class="search-input"
+        placeholder="Search or type URL"
+        autocomplete="off"
+        required
+      />
+      <a href="https://lens.google.com" class="icon-btn" aria-label="Visual Search" title="Google Lens">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2"></path>
+          <path d="M16 4h2a2 2 0 0 1 2 2v2"></path>
+          <path d="M20 16v2a2 2 0 0 1-2 2h-2"></path>
+          <path d="M8 20H6a2 2 0 0 1-2-2v-2"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </a>
+    </form>
 
+    <!-- تقویم و آب‌وهوا -->
     <section class="mid-grid">
-      <div class="glass cal-card">
+      <div class="liquid-glass cal-card">
         <div class="cal-top">
           <span id="calTitle">Calendar</span>
-          <span style="width:6px;height:6px;border-radius:50%;background:#60a5fa;display:inline-block;"></span>
+          <span style="width:7px;height:7px;border-radius:50%;background:#ffffff;display:inline-block;"></span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
 
       <div class="weather-stack">
-        <a href="https://www.google.com/search?q=weather+ahvaz" class="glass weather-tile">
+        <a href="https://www.google.com/search?q=weather+ahvaz" class="liquid-glass weather-tile">
           <div class="weather-info">
             <span class="weather-city">Ahvaz</span>
-            <span class="weather-temp" id="temp-ahvaz">19°</span>
+            <span class="weather-temp" id="temp-ahvaz">18°</span>
           </div>
-          <span id="icon-ahvaz" aria-hidden="true">
+          <span class="weather-icon-wrap" id="icon-ahvaz" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-              <path d="M9.5 24.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 16a4.5 4.5 0 0 0 .3 8.5Z" fill="#cbd5e1"/>
-              <line x1="15" y1="27" x2="14" y2="30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-              <line x1="21" y1="27" x2="20" y2="30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9.5 24.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 16a4.5 4.5 0 0 0 .3 8.5Z" fill="#ffffff"/>
+              <line x1="15" y1="27" x2="14" y2="30" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="21" y1="27" x2="20" y2="30" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </span>
         </a>
 
-        <a href="https://www.google.com/search?q=weather+tehran" class="glass weather-tile">
+        <a href="https://www.google.com/search?q=weather+tehran" class="liquid-glass weather-tile">
           <div class="weather-info">
             <span class="weather-city">Tehran</span>
-            <span class="weather-temp" id="temp-tehran">14°</span>
+            <span class="weather-temp" id="temp-tehran">11°</span>
           </div>
-          <span id="icon-tehran" aria-hidden="true">
+          <span class="weather-icon-wrap" id="icon-tehran" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-              <path d="M9.5 25.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 17a4.5 4.5 0 0 0 .3 8.5Z" fill="#e2e8f0"/>
+              <circle cx="22" cy="13" r="5.5" fill="#facc15"/>
+              <path d="M10 26h13a5.5 5.5 0 0 0 .5-10.97A7.5 7.5 0 0 0 9.1 17.6 4.5 4.5 0 0 0 10 26Z" fill="#ffffff"/>
             </svg>
           </span>
         </a>
       </div>
     </section>
 
-    <nav class="glass dock-bar" aria-label="Quick Apps">
-      <a href="https://www.google.com" class="dock-item" title="Google" aria-label="Google">
-        <svg width="24" height="24" viewBox="0 0 24 24">
+    <!-- نوار داک Liquid Glass با آیکون‌های استاندارد برنامه -->
+    <nav class="liquid-glass dock-bar" aria-label="Quick Apps">
+      <!-- Google -->
+      <a href="https://www.google.com" class="app-icon" title="Google" aria-label="Google">
+        <svg width="26" height="26" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.5c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3.1-4.2 3.1-7.1z"/>
           <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.5l-3.2-2.4c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.5C4.6 19.7 8.1 22 12 22z"/>
           <path fill="#FBBC05" d="M6.2 13.8c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V7.7H2.9C2.3 9 2 10.4 2 12s.3 3 .9 4.3l3.3-2.5z"/>
@@ -430,32 +429,42 @@
         </svg>
       </a>
 
-      <a href="https://www.youtube.com" class="dock-item" title="YouTube" aria-label="YouTube">
-        <svg width="24" height="24" viewBox="0 0 24 24">
-          <rect x="2.5" y="5" width="19" height="14" rx="4.5" fill="#FF0000"/>
-          <polygon points="10.5,9 15.5,12 10.5,15" fill="#FFFFFF"/>
+      <!-- YouTube -->
+      <a href="https://www.youtube.com" class="app-icon" title="YouTube" aria-label="YouTube">
+        <svg width="28" height="28" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="4.5" fill="#FF0000"/>
+          <polygon points="10,9 16,12 10,15" fill="#FFFFFF"/>
         </svg>
       </a>
 
-      <a href="https://mail.google.com" class="dock-item" title="Gmail" aria-label="Gmail">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#EA4335"/>
-          <path d="m3.5 6.5 8.5 6 8.5-6" stroke="#EA4335"/>
+      <!-- Gmail -->
+      <a href="https://mail.google.com" class="app-icon" title="Gmail" aria-label="Gmail">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M3 7.5V18c0 .8.7 1.5 1.5 1.5H6v-8.8L3 8.5v-1z"/>
+          <path fill="#34A853" d="M21 7.5V18c0 .8-.7 1.5-1.5 1.5H18v-8.8l3-2.2v-1z"/>
+          <path fill="#EA4335" d="M18 10.7 12 15.2 6 10.7V6.5l6 4.5 6-4.5v4.2z"/>
+          <path fill="#C5221F" d="M3 6.8c0-1 .9-1.8 1.9-1.8.4 0 .8.1 1.1.4v5.3L3 8.5V6.8z"/>
+          <path fill="#FBBC04" d="M21 6.8c0-1-.9-1.8-1.9-1.8-.4 0-.8.1-1.1.4v5.3l3-2.2V6.8z"/>
         </svg>
       </a>
 
-      <a href="https://drive.google.com" class="dock-item" title="Drive" aria-label="Drive">
-        <svg width="24" height="24" viewBox="0 0 24 24">
-          <polygon points="12,3.5 21,18.5 15.5,18.5 6.5,3.5" fill="#FBBC05"/>
-          <polygon points="6.5,3.5 12,12.5 6.5,20.5 2,13.5" fill="#34A853"/>
-          <polygon points="8.5,16.5 21,16.5 18.5,20.5 6,20.5" fill="#4285F4"/>
+      <!-- Google Drive -->
+      <a href="https://drive.google.com" class="app-icon" title="Drive" aria-label="Drive">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <polygon points="9.2,4 14.8,4 21.5,15.5 15.9,15.5" fill="#FBBC04"/>
+          <polygon points="9.2,4 12,8.8 5.3,20.2 2.5,15.5" fill="#34A853"/>
+          <polygon points="5.3,20.2 18.7,20.2 21.5,15.5 8.1,15.5" fill="#4285F4"/>
         </svg>
       </a>
 
-      <a href="https://www.google.com/preferences" class="dock-item" title="Add / Preferences" aria-label="Preferences">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
+      <!-- Keep / Notes -->
+      <a href="https://keep.google.com" class="app-icon" title="Notes" aria-label="Notes">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="3" fill="#FBBC04"/>
+          <rect x="4" y="3" width="16" height="4.5" rx="2" fill="#F59E0B"/>
+          <line x1="7.5" y1="11" x2="16.5" y2="11" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="7.5" y1="14.5" x2="16.5" y2="14.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="7.5" y1="18" x2="13" y2="18" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
       </a>
     </nav>
@@ -499,28 +508,22 @@
     }
     renderCalendar();
 
-    const noteEl = document.getElementById("quickNote");
-    noteEl.value = localStorage.getItem("glass_space_note_en") || "";
-    noteEl.addEventListener("input", () => {
-      localStorage.setItem("glass_space_note_en", noteEl.value);
-    });
-
     function weatherSvgByCode(code) {
       if (code >= 51) {
         return `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <path d="M9.5 24.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 16a4.5 4.5 0 0 0 .3 8.5Z" fill="#cbd5e1"/>
-          <line x1="15" y1="27" x2="14" y2="30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-          <line x1="21" y1="27" x2="20" y2="30" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.5 24.5h14.5a5.5 5.5 0 0 0 .4-10.98A7.6 7.6 0 0 0 9.2 16a4.5 4.5 0 0 0 .3 8.5Z" fill="#ffffff"/>
+          <line x1="15" y1="27" x2="14" y2="30" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="21" y1="27" x2="20" y2="30" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
         </svg>`;
       }
       if (code <= 1) {
         return `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="7.5" fill="#fbbf24"/>
+          <circle cx="18" cy="18" r="7.5" fill="#facc15"/>
         </svg>`;
       }
       return `<svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-        <circle cx="22" cy="13" r="5.5" fill="#fbbf24"/>
-        <path d="M10 26h13a5.5 5.5 0 0 0 .5-10.97A7.5 7.5 0 0 0 9.1 17.6 4.5 4.5 0 0 0 10 26Z" fill="#e2e8f0"/>
+        <circle cx="22" cy="13" r="5.5" fill="#facc15"/>
+        <path d="M10 26h13a5.5 5.5 0 0 0 .5-10.97A7.5 7.5 0 0 0 9.1 17.6 4.5 4.5 0 0 0 10 26Z" fill="#ffffff"/>
       </svg>`;
     }
 
