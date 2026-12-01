@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Liquid Glass Space</title>
+  <title>Liquid Glass Blue Saturn</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +15,7 @@
 
     body {
       min-height: 100dvh;
-      background-color: #020510;
+      background-color: #020511;
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -24,7 +24,7 @@
       padding: 24px 16px 32px;
     }
 
-    #spaceCanvas {
+    #saturnCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -45,63 +45,61 @@
       margin-top: 22px;
     }
 
-    /* متریال Liquid Glass: شفافیت بالا + انعکاس قوسی + حاشیه نوری چندلایه */
+    /* متریال Liquid Glass: مرکز شفاف‌تر برای عبور جزئیات زحل + انکسار و درخشش لبه‌ها */
     .liquid-glass {
       position: relative;
       background:
-        radial-gradient(120% 90% at 15% 0%, rgba(186, 230, 253, 0.26) 0%, transparent 55%),
-        radial-gradient(110% 100% at 88% 100%, rgba(167, 139, 250, 0.22) 0%, transparent 60%),
+        radial-gradient(130% 80% at 20% 0%, rgba(224, 242, 254, 0.22) 0%, transparent 55%),
+        radial-gradient(120% 90% at 85% 100%, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
         linear-gradient(
-          160deg,
-          rgba(255, 255, 255, 0.14) 0%,
-          rgba(15, 27, 58, 0.22) 48%,
-          rgba(56, 189, 248, 0.12) 100%
+          165deg,
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(6, 15, 38, 0.16) 50%,
+          rgba(14, 165, 233, 0.08) 100%
         );
-      backdrop-filter: blur(18px) saturate(220%) brightness(1.08);
-      -webkit-backdrop-filter: blur(18px) saturate(220%) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(12px) saturate(210%) contrast(106%);
+      -webkit-backdrop-filter: blur(12px) saturate(210%) contrast(106%);
+      border: 1px solid rgba(224, 242, 254, 0.34);
       box-shadow:
-        0 22px 44px rgba(0, 3, 14, 0.72),
-        0 0 0 1px rgba(125, 211, 252, 0.18),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-        inset 0 -2px 3px rgba(56, 189, 248, 0.36),
-        inset 2px 0 3px rgba(224, 242, 254, 0.25),
-        inset -2px 0 4px rgba(139, 92, 246, 0.28);
+        0 20px 40px rgba(1, 4, 14, 0.68),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+        inset 0 -2px 2.5px rgba(125, 211, 252, 0.45),
+        inset 2px 0 2.5px rgba(255, 255, 255, 0.32),
+        inset -2px 0 3px rgba(56, 189, 248, 0.32);
       overflow: hidden;
     }
 
-    /* بازتاب هلالی شیشه در نیمه بالایی */
+    /* هلال بازتاب نور مایع روی سطح شیشه */
     .liquid-glass::before {
       content: "";
       position: absolute;
-      top: -35%;
-      left: -10%;
-      width: 120%;
-      height: 75%;
+      top: -42%;
+      left: -12%;
+      width: 124%;
+      height: 76%;
       border-radius: 50%;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.04) 65%,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(186, 230, 253, 0.06) 60%,
         transparent 100%
       );
-      transform: rotate(-4deg);
+      transform: rotate(-3deg);
       pointer-events: none;
     }
 
-    /* خط درخشش نوریِ لبه بالایی و انکسار لبه پایینی */
+    /* خط براق لبه بالایی و انکسار لبه پایینی */
     .liquid-glass::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.75),
-        inset 0 -1px 0 rgba(125, 211, 252, 0.45);
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(125, 211, 252, 0.55);
       pointer-events: none;
     }
 
-    /* لوگوی شیشه‌ای Google */
     .google-logo {
       font-size: clamp(3.5rem, 16vw, 4.3rem);
       font-weight: 700;
@@ -111,18 +109,17 @@
       user-select: none;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(219, 234, 254, 0.78) 55%,
-        rgba(125, 211, 252, 0.52) 100%
+        #ffffff 0%,
+        rgba(224, 242, 254, 0.84) 55%,
+        rgba(125, 211, 252, 0.55) 100%
       );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
         drop-shadow(0 8px 24px rgba(56, 189, 248, 0.45))
-        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4));
+        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
     }
 
-    /* نوار جستجو */
     .search-bar {
       width: 100%;
       border-radius: 999px;
@@ -137,7 +134,7 @@
       z-index: 1;
       background: transparent;
       border: none;
-      color: rgba(240, 249, 255, 0.92);
+      color: #ffffff;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -158,10 +155,9 @@
     }
 
     .search-input::placeholder {
-      color: rgba(224, 242, 254, 0.72);
+      color: rgba(224, 242, 254, 0.76);
     }
 
-    /* شبکه تقویم و آب‌وهوا */
     .mid-grid {
       width: 100%;
       display: grid;
@@ -201,7 +197,7 @@
     }
 
     .cal-dow {
-      color: rgba(186, 230, 253, 0.76);
+      color: rgba(186, 230, 253, 0.78);
       font-weight: 600;
       padding-bottom: 2px;
     }
@@ -209,11 +205,11 @@
     .cal-num {
       padding: 4px 0;
       border-radius: 999px;
-      color: rgba(248, 250, 252, 0.92);
+      color: rgba(248, 250, 252, 0.94);
     }
 
     .cal-today {
-      background: rgba(125, 211, 252, 0.92);
+      background: rgba(125, 211, 252, 0.95);
       color: #03091a;
       font-weight: 800;
       box-shadow: 0 0 14px rgba(125, 211, 252, 0.75);
@@ -246,7 +242,7 @@
 
     .weather-city {
       font-size: 0.8rem;
-      color: rgba(224, 242, 254, 0.85);
+      color: rgba(224, 242, 254, 0.88);
       font-weight: 500;
     }
 
@@ -263,7 +259,6 @@
       place-items: center;
     }
 
-    /* نوار داک Liquid Glass با آیکون‌های استاندارد برنامه */
     .dock-bar {
       width: 100%;
       border-radius: 30px;
@@ -288,7 +283,6 @@
       flex-shrink: 0;
     }
 
-    /* ردیف پایین: چپ ask to Chat GPT ، راست ask to Gemini */
     .ai-row {
       width: 100%;
       display: grid;
@@ -315,7 +309,7 @@
       place-items: center;
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.34);
     }
 
     .ai-input {
@@ -332,7 +326,7 @@
     }
 
     .ai-input::placeholder {
-      color: rgba(224, 242, 254, 0.8);
+      color: rgba(224, 242, 254, 0.82);
     }
 
     .ai-send {
@@ -340,7 +334,7 @@
       z-index: 1;
       background: transparent;
       border: none;
-      color: rgba(186, 230, 253, 0.95);
+      color: #bae6fd;
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -371,7 +365,7 @@
   </style>
 </head>
 <body>
-  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <canvas id="saturnCanvas" aria-hidden="true"></canvas>
 
   <main class="app-wrap">
     <div class="google-logo" aria-label="Google">Google</div>
@@ -549,8 +543,9 @@
   <div id="toast" class="toast-note">Prompt copied</div>
 
   <script>
-    function drawCosmicWallpaper() {
-      const canvas = document.getElementById("spaceCanvas");
+    /* پس‌زمینه زحل آبی با حلقه‌های چندلایه، نوارهای ابر و درخشش کیهانی */
+    function drawBlueSaturn() {
+      const canvas = document.getElementById("saturnCanvas");
       const ctx = canvas.getContext("2d");
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
@@ -559,95 +554,113 @@
       canvas.height = h * dpr;
       ctx.scale(dpr, dpr);
 
-      const bgGrad = ctx.createLinearGradient(0, 0, w * 0.4, h);
-      bgGrad.addColorStop(0, "#020512");
-      bgGrad.addColorStop(0.32, "#07163b");
-      bgGrad.addColorStop(0.62, "#0a2159");
-      bgGrad.addColorStop(1, "#03081a");
-      ctx.fillStyle = bgGrad;
+      const spaceGrad = ctx.createLinearGradient(0, 0, w, h);
+      spaceGrad.addColorStop(0, "#020614");
+      spaceGrad.addColorStop(0.45, "#061538");
+      spaceGrad.addColorStop(0.8, "#081d4c");
+      spaceGrad.addColorStop(1, "#020718");
+      ctx.fillStyle = spaceGrad;
       ctx.fillRect(0, 0, w, h);
 
-      const nebulae = [
-        { x: w * 0.62, y: h * 0.34, r: Math.max(w, h) * 0.55, c1: "rgba(37,99,235,0.45)", c2: "rgba(14,165,233,0.14)" },
-        { x: w * 0.25, y: h * 0.55, r: Math.max(w, h) * 0.48, c1: "rgba(29,78,216,0.42)", c2: "rgba(59,130,246,0.08)" },
-        { x: w * 0.78, y: h * 0.72, r: Math.max(w, h) * 0.42, c1: "rgba(56,189,248,0.28)", c2: "rgba(30,58,138,0.05)" }
+      /* هاله نور آبی پشت زحل */
+      const cx = w * 0.52;
+      const cy = h * 0.52;
+      const r = Math.min(w, h) * 0.25;
+
+      const aura = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, r * 2.8);
+      aura.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+      aura.addColorStop(0.45, "rgba(37, 99, 235, 0.2)");
+      aura.addColorStop(1, "transparent");
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, w, h);
+
+      /* نیمه پشتی حلقه‌های زحل */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.34);
+
+      const ringBands = [
+        { rx: r * 1.45, ry: r * 0.36, lw: 4.5, color: "rgba(125, 211, 252, 0.35)" },
+        { rx: r * 1.72, ry: r * 0.43, lw: 7.5, color: "rgba(186, 230, 253, 0.58)" },
+        { rx: r * 1.98, ry: r * 0.50, lw: 3.5, color: "rgba(56, 189, 248, 0.42)" },
+        { rx: r * 2.18, ry: r * 0.55, lw: 5.0, color: "rgba(224, 242, 254, 0.48)" }
       ];
-      nebulae.forEach(n => {
-        const g = ctx.createRadialGradient(n.x, n.y, 10, n.x, n.y, n.r);
-        g.addColorStop(0, n.c1);
-        g.addColorStop(0.55, n.c2);
-        g.addColorStop(1, "transparent");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
+
+      ringBands.forEach(b => {
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = b.lw;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, b.rx, b.ry, 0, Math.PI, Math.PI * 2);
+        ctx.stroke();
       });
-
-      ctx.save();
-      ctx.translate(w * 0.54, h * 0.31);
-      ctx.rotate(-0.35);
-      for (let arm = 0; arm < 2; arm++) {
-        for (let i = 0; i < 140; i++) {
-          const t = i / 140;
-          const angle = t * Math.PI * 3.2 + arm * Math.PI;
-          const radius = t * Math.min(w, h) * 0.34;
-          const px = Math.cos(angle) * radius + (Math.sin(i * 19) * 8);
-          const py = Math.sin(angle) * radius * 0.56 + (Math.cos(i * 23) * 8);
-          const alpha = Math.max(0, (1 - t * 0.85) * 0.55);
-          ctx.fillStyle = i < 15 ? `rgba(224,242,254,${alpha})` : `rgba(125,211,252,${alpha})`;
-          ctx.beginPath();
-          ctx.arc(px, py, (1 - t * 0.5) * 2.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
       ctx.restore();
 
-      const px = w * 0.28;
-      const py = h * 0.53;
-      const pr = Math.min(w, h) * 0.22;
-      const pGrad = ctx.createRadialGradient(px - pr * 0.35, py - pr * 0.35, pr * 0.1, px, py, pr);
-      pGrad.addColorStop(0, "#60a5fa");
-      pGrad.addColorStop(0.5, "#172554");
-      pGrad.addColorStop(1, "#030712");
-      ctx.fillStyle = pGrad;
-      ctx.beginPath();
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
-      ctx.fill();
-
+      /* گوی زحل آبی با نوارهای ابر افقی */
       ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(-0.32);
-      ctx.strokeStyle = "rgba(147, 197, 253, 0.52)";
-      ctx.lineWidth = 3.2;
       ctx.beginPath();
-      ctx.ellipse(0, 0, pr * 1.85, pr * 0.34, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const bodyGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      bodyGrad.addColorStop(0, "#7dd3fc");
+      bodyGrad.addColorStop(0.28, "#2563eb");
+      bodyGrad.addColorStop(0.68, "#1e3a8a");
+      bodyGrad.addColorStop(1, "#040b20");
+      ctx.fillStyle = bodyGrad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      /* نوارهای ابر روی سطح زحل */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.34);
+      const stripes = [
+        { y: -r * 0.55, h: r * 0.14, c: "rgba(224, 242, 254, 0.25)" },
+        { y: -r * 0.24, h: r * 0.18, c: "rgba(125, 211, 252, 0.24)" },
+        { y: r * 0.05,  h: r * 0.22, c: "rgba(186, 230, 253, 0.28)" },
+        { y: r * 0.38,  h: r * 0.16, c: "rgba(15, 23, 42, 0.34)" }
+      ];
+      stripes.forEach(s => {
+        ctx.fillStyle = s.c;
+        ctx.fillRect(-r * 1.2, s.y, r * 2.4, s.h);
+      });
       ctx.restore();
 
-      ctx.fillStyle = "#1e3a8a";
-      ctx.beginPath();
-      ctx.arc(w * 0.23, h * 0.17, pr * 0.36, 0, Math.PI * 2);
-      ctx.fill();
+      /* سایه کروی عمیق سمت پایین-راست */
+      const shadowGrad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.15, cx, cy, r * 1.05);
+      shadowGrad.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+      shadowGrad.addColorStop(0.65, "rgba(2, 6, 23, 0.15)");
+      shadowGrad.addColorStop(1, "rgba(1, 3, 12, 0.78)");
+      ctx.fillStyle = shadowGrad;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
 
-      const botGrad = ctx.createLinearGradient(0, h * 0.82, 0, h);
-      botGrad.addColorStop(0, "rgba(56,189,248,0.45)");
-      botGrad.addColorStop(0.2, "#0c1f4a");
-      botGrad.addColorStop(1, "#020510");
-      ctx.fillStyle = botGrad;
-      ctx.beginPath();
-      ctx.ellipse(w * 0.52, h * 1.06, w * 0.92, h * 0.24, 0, Math.PI, Math.PI * 2);
-      ctx.fill();
+      ctx.restore();
 
-      for (let i = 0; i < 95; i++) {
+      /* نیمه جلویی حلقه‌های زحل روی گوی */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.34);
+      ringBands.forEach(b => {
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = b.lw;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, b.rx, b.ry, 0, 0, Math.PI);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      /* ستاره‌های ریز در پس‌زمینه */
+      for (let i = 0; i < 85; i++) {
         const sx = ((i * 97) % 100) / 100 * w;
-        const sy = ((i * 53 + 17) % 100) / 100 * h;
-        const sr = (i % 5 === 0) ? 1.8 : 1.0;
-        ctx.fillStyle = i % 7 === 0 ? "rgba(186,230,253,0.95)" : "rgba(255,255,255,0.75)";
+        const sy = ((i * 53 + 19) % 100) / 100 * h;
+        const sr = (i % 6 === 0) ? 1.7 : 1.0;
+        ctx.fillStyle = i % 5 === 0 ? "rgba(186, 230, 253, 0.9)" : "rgba(255, 255, 255, 0.72)";
         ctx.beginPath();
         ctx.arc(sx, sy, sr, 0, Math.PI * 2);
         ctx.fill();
       }
     }
-    drawCosmicWallpaper();
-    window.addEventListener("resize", drawCosmicWallpaper);
+    drawBlueSaturn();
+    window.addEventListener("resize", drawBlueSaturn);
 
     function renderCalendar() {
       const now = new Date();
